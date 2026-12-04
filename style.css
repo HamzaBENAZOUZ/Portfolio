@@ -363,3 +363,9 @@ html[data-theme="light"] .marquee-track img { mix-blend-mode: multiply; }
   .hero .cta .btn svg { width: 15px; height: 15px; }
 }
 .brand .avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0; }
+/* hero : les boutons s'adaptent à la largeur disponible, quelle que soit la police chargée */
+@media (min-width: 641px) {
+  .hero .cta { container-type: inline-size; flex-wrap: nowrap; gap: 8px; }
+  .hero .cta .btn { font-size: clamp(11px, 2.45cqw, 15px); padding: 0.75em 0.85em; gap: 0.45em; white-space: nowrap; }
+  .hero .cta .btn svg { width: 1.15em; height: 1.15em; }
+}
