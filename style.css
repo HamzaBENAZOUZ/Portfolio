@@ -371,7 +371,7 @@ html[data-theme="light"] .marquee-track img { mix-blend-mode: multiply; }
 }
 
 /* badge CISSP */
-.portrait .cissp-badge { position: absolute; top: -18px; right: -18px; width: 88px; height: 88px; border-radius: 16px; background: #fff; padding: 4px; box-shadow: var(--shadow); border: 1px solid var(--line2); box-sizing: border-box; object-fit: contain; }
-@media (max-width: 900px) { .portrait .cissp-badge { width: 70px; height: 70px; top: -14px; right: -14px; } }
+.portrait .cissp-badge { position: absolute; top: -14px; right: -14px; width: 60px; height: 60px; border-radius: 50%; background: #fff; padding: 3px; box-shadow: var(--shadow); border: 1px solid var(--line2); box-sizing: border-box; object-fit: contain; }
+@media (max-width: 900px) { .portrait .cissp-badge { width: 48px; height: 48px; top: -10px; right: -10px; } }
 .cert .badge-logo { background: #fff; padding: 2px; overflow: hidden; border: 1px solid var(--line); }
 .cert .badge-logo img { width: 100%; height: 100%; object-fit: contain; }
