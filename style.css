@@ -362,3 +362,4 @@ html[data-theme="light"] .marquee-track img { mix-blend-mode: multiply; }
   .hero .cta .btn { font-size: 13px; padding: 10px 11px; gap: 6px; white-space: nowrap; }
   .hero .cta .btn svg { width: 15px; height: 15px; }
 }
+.brand .avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); flex-shrink: 0; }
