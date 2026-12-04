@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hamza-benazouz.com/sitemap.xml
