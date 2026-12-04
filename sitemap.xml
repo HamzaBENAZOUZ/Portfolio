@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hamza-benazouz.com/</loc><lastmod>2026-12-04</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://hamza-benazouz.com/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://hamza-benazouz.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://hamza-benazouz.com/en/"/></url>
+  <url><loc>https://hamza-benazouz.com/en/</loc><lastmod>2026-12-04</lastmod><xhtml:link rel="alternate" hreflang="fr" href="https://hamza-benazouz.com/"/><xhtml:link rel="alternate" hreflang="en" href="https://hamza-benazouz.com/en/"/></url>
+  <url><loc>https://hamza-benazouz.com/accompagnement-grc/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hamza-benazouz.com/accompagnement-dora/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hamza-benazouz.com/accompagnement-nis2/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hamza-benazouz.com/accompagnement-iso-27001/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hamza-benazouz.com/analyse-de-risques-iso-27005/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hamza-benazouz.com/securite-ia-ai-act-iso-42001/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://hamza-benazouz.com/tprm-risques-fournisseurs/</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>
