@@ -342,3 +342,5 @@ html[data-theme="dark"] .marquee-track li:has(img) { background: #fff; border-ra
   .marquee-track[aria-hidden="true"] { display: none; }
 }
 html[data-theme="light"] .marquee-track img { mix-blend-mode: multiply; }
+.stack-note { color: var(--muted); font-size: 15px; margin-bottom: 18px; max-width: 62ch; }
+.stack li.key { border-color: var(--accent); color: var(--accent); font-weight: 700; }
