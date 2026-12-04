@@ -347,7 +347,7 @@ html[data-theme="light"] .marquee-track img { mix-blend-mode: multiply; }
 .gh-foot { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; }
 .gh-foot:hover { color: var(--accent); }
 @media (max-width: 520px) { .contact .card { padding: 28px 18px; } .contact .links a { min-width: 0; } .contact .links a span { min-width: 0; overflow-wrap: anywhere; } }
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .hero .cta { flex-wrap: nowrap; gap: 5px; }
   .hero .cta .btn { font-size: 12px; padding: 9px 7px; gap: 4px; white-space: nowrap; flex: 0 1 auto; letter-spacing: -0.01em; }
   .hero .cta .btn svg { width: 12px; height: 12px; }
@@ -355,4 +355,10 @@ html[data-theme="light"] .marquee-track img { mix-blend-mode: multiply; }
 @media (max-width: 380px) {
   .hero .cta .btn { font-size: 11px; padding: 9px 5px; gap: 3px; }
   .hero .cta .btn svg { width: 11px; height: 11px; }
+}
+
+@media (min-width: 901px) and (max-width: 1120px) {
+  .hero .cta { flex-wrap: nowrap; gap: 8px; }
+  .hero .cta .btn { font-size: 13px; padding: 10px 11px; gap: 6px; white-space: nowrap; }
+  .hero .cta .btn svg { width: 15px; height: 15px; }
 }
