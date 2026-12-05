@@ -458,5 +458,6 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backd
 .earlier .co-inline{display:inline-block;height:16px;width:auto;vertical-align:-3px;background:#fff;border-radius:4px;padding:1px 4px}
 html[data-theme="dark"] .legend i{background:#E9EEF2;color:#0E2233}
 html[lang="en"] .hero2 h1{font-size:clamp(34px,4.5vw,66px)}
-.links a{min-width:0}.links a strong,.links a b,.links a span:first-of-type{overflow-wrap:anywhere}
-.links a{font-size:clamp(13px,3.6vw,16px)}
+.contact .links a{font-size:clamp(11px,3.2vw,15px);gap:12px;padding:14px clamp(12px,3.5vw,16px)}
+.contact .links a span{overflow-wrap:normal;white-space:nowrap}
+.contact .links a small{font-size:clamp(11px,2.9vw,13px)}
