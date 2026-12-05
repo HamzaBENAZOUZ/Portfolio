@@ -414,11 +414,17 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backd
 .hero2 h1 span{display:block;color:var(--muted);font-weight:500}
 .hero2 .lead{margin:28px 0 0;max-width:34em;font-size:clamp(18px,1.35vw,21px);color:var(--muted)}
 .hero2 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.hero2 .id{display:flex;align-items:center;gap:14px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);font:500 14px/1.4 var(--sans);color:var(--muted)}
-.hero2 .id img.ph{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none}
-.hero2 .id img.cs{width:52px;height:52px;flex:none;margin-left:auto;border-radius:50%;background:#fff;padding:3px;border:1px solid var(--line)}
-.hero2 .id b{color:var(--text);font-weight:700;display:block}
+.hero2 .id{display:flex;align-items:center;gap:clamp(16px,2.4vw,28px);margin-top:36px;padding-top:28px;border-top:1px solid var(--line);color:var(--muted)}
+.hero2 .id .ph{position:relative;flex:none;width:clamp(104px,11vw,144px);aspect-ratio:1}
+.hero2 .id .ph>img:first-child{width:100%;height:100%;border-radius:20px;object-fit:cover;object-position:50% 28%;box-shadow:var(--shadow)}
+.hero2 .id .ph .cs{position:absolute;right:-12px;bottom:-12px;width:clamp(40px,4vw,52px);height:auto;aspect-ratio:1;border-radius:50%;background:#fff;padding:3px;border:1px solid var(--line);box-shadow:0 6px 16px -6px rgba(14,34,51,.4)}
+.hero2 .id .who{display:flex;flex-direction:column;gap:4px;font:500 14px/1.4 var(--sans);min-width:0}
+.hero2 .id .who b{color:var(--text);font-weight:800;font-size:clamp(18px,1.6vw,22px);letter-spacing:-.02em}
+.hero2 .id .certs-line{color:var(--text);font-weight:700}
+.hero2 .id .av{color:var(--muted)}
 .hero2 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#6FA58A;margin-right:6px}
+.cert .badge-logo{flex:0 0 56px;width:56px;height:56px;padding:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cert .badge-logo img{width:100%;height:100%;object-fit:contain;display:block}
 .mx{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.2vw,28px);box-shadow:var(--shadow)}
 .mx-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .mx-head h2{font-size:18px;letter-spacing:-.01em;font-weight:700}
