@@ -451,3 +451,7 @@ header.top{background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backd
 @media(prefers-contrast:more){:root{--line:#6B7A85}.btn{border-width:2px}}
 .preview-tag{position:fixed;left:12px;bottom:12px;z-index:50;background:var(--text);color:var(--bg);font:700 12px var(--sans);padding:6px 10px;border-radius:99px;opacity:.85;pointer-events:none}
 .services .more{justify-self:start}
+.job .org{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-family:var(--sans)}
+.job .org .co{display:inline-flex;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;height:42px}
+.job .org .co img{height:26px;width:auto;max-width:130px;object-fit:contain}
+.earlier .co-inline{display:inline-block;height:16px;width:auto;vertical-align:-3px;background:#fff;border-radius:4px;padding:1px 4px}
