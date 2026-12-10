@@ -13,7 +13,7 @@ var T=FR?{
  doneSub2:'Votre créneau est réservé. Vous recevrez le lien de visioconférence par e-mail.',addcal:'Ajouter à mon agenda',cancel:'Annuler ce rendez-vous',
  cancelq:'Annuler ce rendez-vous ?',cancelok:'Confirmer l\'annulation',canceled:'Rendez-vous annulé',canceledSub:'Le créneau est de nouveau disponible. Vous pouvez en réserver un autre.',
  again:'Réserver un autre créneau',err:'Une erreur est survenue. Réessayez ou écrivez-moi par e-mail.',gone:'Ce rendez-vous est introuvable, déjà annulé ou passé.',
- wd:['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'],slot:'créneaux disponibles',cal:'Calendrier de réservation'
+ wd:['lun.','mar.','mer.','jeu.','ven.','sam.','dim.'],slot:'créneaux disponibles',plat:'Plateforme de visioconférence',platerr:'Choisissez une plateforme.',cal:'Calendrier de réservation'
 }:{
  who:'Hamza Ben Azouz',role:'Cybersecurity and infrastructure project manager',title:'30 minute call',
  dur:'30 minutes',visio:'Video call',intro:'Let us scope your need: assignment, perimeter, timeline. Pick a time slot.',
@@ -25,10 +25,10 @@ var T=FR?{
  doneSub2:'Your slot is booked. You will receive the video link by email.',addcal:'Add to my calendar',cancel:'Cancel this appointment',
  cancelq:'Cancel this appointment?',cancelok:'Confirm cancellation',canceled:'Appointment cancelled',canceledSub:'The slot is available again. You can book another one.',
  again:'Book another slot',err:'Something went wrong. Try again or email me.',gone:'This appointment cannot be found, is already cancelled or has passed.',
- wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],slot:'slots available',cal:'Booking calendar'
+ wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],slot:'slots available',plat:'Video call platform',platerr:'Please choose a platform.',cal:'Booking calendar'
 };
 var vtz='Europe/Paris';try{vtz=Intl.DateTimeFormat().resolvedOptions().timeZone||vtz}catch(e){}
-var S={byDay:{},days:[],month:null,day:null,meta:{slot_minutes:30,tz:'Europe/Paris'},slot:null,token:null,res:null};
+var S={platform:'',byDay:{},days:[],month:null,day:null,meta:{slot_minutes:30,tz:'Europe/Paris'},slot:null,token:null,res:null};
 var fKey=new Intl.DateTimeFormat('en-CA',{timeZone:vtz,year:'numeric',month:'2-digit',day:'2-digit'});
 var fTime=new Intl.DateTimeFormat(L,{timeZone:vtz,hour:'2-digit',minute:'2-digit'});
 var fLong=new Intl.DateTimeFormat(L,{timeZone:vtz,weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -72,12 +72,18 @@ function pick(){
  tm+='</div>';
  root.innerHTML='<div class="rdv-grid">'+info()+'<div class="rdv-main"><h3 class="rdv-h">'+T.pick+'</h3><div class="rdv-pick'+(S.day?' has-day':'')+'">'+h+tm+'</div></div></div>'
 }
+var PL=[['teams','Microsoft Teams'],['meet','Google Meet'],['zoom','Zoom']];
+function plats(){
+ var h='<fieldset class="rdv-pf"><legend>'+T.plat+'</legend><div class="rdv-pfl">';
+ PL.forEach(function(p){h+='<label class="rdv-p"><input type="radio" name="platform" value="'+p[0]+'"'+(S.platform===p[0]?' checked':'')+' required><span><img src="'+(root.dataset.logos||'')+p[0]+'.png" alt="" width="40" height="40"><b>'+p[1]+'</b></span></label>'});
+ return h+'</div></fieldset>'
+}
 function form(err){
  var d=new Date(S.slot);
  var paris=(vtz==='Europe/Paris')?'':' <small>('+fParis.format(d)+' '+T.parisAt+')</small>';
  root.innerHTML='<div class="rdv-grid">'+info('<div class="rdv-sel"><b>'+cap(fLong.format(d))+'</b><span>'+fTime.format(d)+' à '.replace(' à ',FR?' · ':' · ')+fTime.format(new Date(d.getTime()+S.meta.slot_minutes*6e4))+paris+'</span></div>')+
  '<div class="rdv-main"><button type="button" class="rdv-back" data-a="back">‹ '+T.back+'</button><form class="rdv-form" novalidate>'+
- '<label>'+T.name+'<input name="name" autocomplete="name" required maxlength="120"></label>'+
+ plats()+'<label>'+T.name+'<input name="name" autocomplete="name" required maxlength="120"></label>'+
  '<label>'+T.email+'<input name="email" type="email" autocomplete="email" required maxlength="200"></label>'+
  '<label>'+T.company+'<input name="company" autocomplete="organization" maxlength="160"></label>'+
  '<label>'+T.msg+'<textarea name="message" rows="4" maxlength="2000" placeholder="'+T.msgph+'"></textarea></label>'+
@@ -127,7 +133,9 @@ root.addEventListener('click',function(e){
 });
 root.addEventListener('submit',function(e){
  e.preventDefault();var f=e.target,go=f.querySelector('.rdv-go'),er=document.getElementById('rdv-err');er.textContent='';
- var v={action:'book',start:S.slot,lang:FR?'fr':'en',name:f.name.value,email:f.email.value,company:f.company.value,message:f.message.value,website:f.website.value,consent:f.consent.checked};
+ var pr=f.querySelector('input[name=platform]:checked');S.platform=pr?pr.value:'';
+ var v={action:'book',platform:S.platform,start:S.slot,lang:FR?'fr':'en',name:f.name.value,email:f.email.value,company:f.company.value,message:f.message.value,website:f.website.value,consent:f.consent.checked};
+ if(!S.platform){er.textContent=T.platerr;return}
  if(v.name.trim().length<2){er.textContent=FR?'Indiquez votre nom.':'Please enter your name.';f.name.focus();return}
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email.trim())){er.textContent=FR?'Adresse e-mail invalide.':'Invalid email address.';f.email.focus();return}
  if(!v.consent){er.textContent=FR?'Veuillez accepter le traitement de vos données.':'Please accept data processing.';return}

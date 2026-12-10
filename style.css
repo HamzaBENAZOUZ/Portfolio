@@ -520,3 +520,16 @@ html[data-theme="dark"] .rdv-err{color:#FF8E73}
 @media(max-width:860px){.rdv-grid{grid-template-columns:1fr}.rdv-info{border-right:0;border-bottom:1px solid var(--line)}.rdv-info h3{font-size:21px}}
 @media(max-width:620px){.rdv-pick.has-day{grid-template-columns:1fr}.rdv-tl{grid-template-columns:repeat(2,1fr);max-height:none}}
 @media(prefers-reduced-motion:reduce){.rdv *{transition:none!important}}
+
+.rdv-pf{border:0;padding:0;margin:0;min-width:0}
+.rdv-pf legend{font-size:14px;font-weight:600;padding:0;margin-bottom:8px}
+.rdv-pfl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rdv-p{position:relative;display:block!important;cursor:pointer;font-weight:400!important}
+.rdv-p input{position:absolute;opacity:0;inset:0;width:100%!important;height:100%;margin:0;cursor:pointer}
+.rdv-p span{display:grid;justify-items:center;gap:8px;padding:14px 8px;border:1.5px solid var(--line2);border-radius:12px;background:var(--bg);text-align:center;transition:border-color .15s,background .15s,transform .12s}
+.rdv-p span img{width:40px;height:40px;object-fit:contain}
+.rdv-p span b{font-size:13px;line-height:1.2}
+.rdv-p:hover span{border-color:var(--text)}
+.rdv-p input:checked+span{border-color:var(--text);box-shadow:0 0 0 1px var(--text);background:var(--accent-soft)}
+.rdv-p input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:420px){.rdv-p span{padding:12px 4px}.rdv-p span b{font-size:12px}}
