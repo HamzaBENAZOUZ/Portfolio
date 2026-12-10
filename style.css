@@ -533,3 +533,5 @@ html[data-theme="dark"] .rdv-err{color:#FF8E73}
 .rdv-p input:checked+span{border-color:var(--text);box-shadow:0 0 0 1px var(--text);background:var(--accent-soft)}
 .rdv-p input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:420px){.rdv-p span{padding:12px 4px}.rdv-p span b{font-size:12px}}
+.rdv-home{display:inline-block;margin-bottom:18px;font:600 14px var(--sans);color:var(--muted);text-decoration:none;padding:6px 0}.rdv-home:hover{color:var(--text)}.rdv-home:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.rdv-page{padding-top:clamp(32px,5vw,64px)}
