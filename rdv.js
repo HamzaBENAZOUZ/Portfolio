@@ -28,7 +28,7 @@ var T=FR?{
  wd:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],slot:'slots available',plat:'Video call platform',platerr:'Please choose a platform.',cal:'Booking calendar'
 };
 var vtz='Europe/Paris';try{vtz=Intl.DateTimeFormat().resolvedOptions().timeZone||vtz}catch(e){}
-var S={platform:'',byDay:{},days:[],month:null,day:null,meta:{slot_minutes:30,tz:'Europe/Paris'},slot:null,token:null,res:null};
+var S={platform:'teams',byDay:{},days:[],month:null,day:null,meta:{slot_minutes:30,tz:'Europe/Paris'},slot:null,token:null,res:null};
 var fKey=new Intl.DateTimeFormat('en-CA',{timeZone:vtz,year:'numeric',month:'2-digit',day:'2-digit'});
 var fTime=new Intl.DateTimeFormat(L,{timeZone:vtz,hour:'2-digit',minute:'2-digit'});
 var fLong=new Intl.DateTimeFormat(L,{timeZone:vtz,weekday:'long',day:'numeric',month:'long',year:'numeric'});
@@ -133,7 +133,7 @@ root.addEventListener('click',function(e){
 });
 root.addEventListener('submit',function(e){
  e.preventDefault();var f=e.target,go=f.querySelector('.rdv-go'),er=document.getElementById('rdv-err');er.textContent='';
- var pr=f.querySelector('input[name=platform]:checked');S.platform=pr?pr.value:'';
+ var pr=f.querySelector('input[name=platform]:checked');S.platform=pr?pr.value:'teams';
  var v={action:'book',platform:S.platform,start:S.slot,lang:FR?'fr':'en',name:f.name.value,email:f.email.value,company:f.company.value,message:f.message.value,website:f.website.value,consent:f.consent.checked};
  if(!S.platform){er.textContent=T.platerr;return}
  if(v.name.trim().length<2){er.textContent=FR?'Indiquez votre nom.':'Please enter your name.';f.name.focus();return}
